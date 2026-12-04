@@ -1,0 +1,11 @@
+* text=auto
+*.sv text eol=lf
+*.v text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.sh text eol=lf
+*.hex text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

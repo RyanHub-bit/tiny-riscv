@@ -1,0 +1,16 @@
+# Build products and waveforms
+/build/
+/obj_dir/
+**/obj_dir/
+*.vcd
+*.fst
+*.ghw
+*.log
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
