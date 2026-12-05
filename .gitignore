@@ -14,3 +14,12 @@
 Thumbs.db
 *.swp
 *~
+
+
+# Verilator generated files
+/sim/alu/
+/obj_dir/
+
+# Waveform files
+*.vcd
+*.fst
