@@ -1,0 +1,157 @@
+{
+  "extensionVersion": "1.6.1",
+  "fileName": "/home/lenovo/tiny-riscv/cpu_wave.vcd",
+  "markerTime": 112531,
+  "altMarkerTime": null,
+  "displayTimeUnit": "ps",
+  "selectedSignal": {
+    "name": "tb_tiny.dut.u_data_mem.rdata",
+    "msb": 31,
+    "lsb": 0
+  },
+  "zoomRatio": 0.0055096136545886515,
+  "scrollLeft": 10527,
+  "defaultPixelTime": 100000,
+  "displayedSignals": [
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 4,
+      "name": "clk",
+      "scopePath": [
+        "tb_tiny",
+        "dut"
+      ],
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "clk",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 1,
+      "name": "reset",
+      "scopePath": [
+        "tb_tiny"
+      ],
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "reset",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 6,
+      "name": "pc",
+      "scopePath": [
+        "tb_tiny",
+        "dut"
+      ],
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "pc",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 75,
+      "name": "instr",
+      "scopePath": [
+        "tb_tiny",
+        "dut",
+        "u_im"
+      ],
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "instr",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 69,
+      "name": "mem_read",
+      "scopePath": [
+        "tb_tiny",
+        "dut",
+        "u_data_mem"
+      ],
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "mem_read",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 70,
+      "name": "mem_write",
+      "scopePath": [
+        "tb_tiny",
+        "dut",
+        "u_data_mem"
+      ],
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "mem_write",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 73,
+      "name": "rdata",
+      "scopePath": [
+        "tb_tiny",
+        "dut",
+        "u_data_mem"
+      ],
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "rdata",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 72,
+      "name": "wdata",
+      "scopePath": [
+        "tb_tiny",
+        "dut",
+        "u_data_mem"
+      ],
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "wdata",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    }
+  ]
+}

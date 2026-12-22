@@ -78,4 +78,8 @@ module tb_tiny;
         $finish;
     end
 
+initial begin
+    $dumpfile("cpu_wave.vcd");
+    $dumpvars(0, tb_tiny);
+end
 endmodule

@@ -121,4 +121,9 @@ endtask
     // SLTU: 无符号比较 0xFFFFFFFF < 1，结果为假，即 0
     test_alu(32'hFFFFFFFF, 32'h00000001, 4'h9, 32'h00000000);
 end
+
+initial begin
+    $dumpfile("wave.vcd");
+    $dumpvars(0, tb_alu);
+
 endmodule
