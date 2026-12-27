@@ -16,15 +16,16 @@ module if_id(
 );
 
     always_ff @(posedge clk) begin
+        // 复位和冲刷优先于暂停
         if (reset || flush) begin
-
-            // 清空流水线寄存器
-
+            id_valid <= '0;
+            id_pc <= '0;
+            id_instr <= '0;
         end
         else if (!stall) begin
-
-            // 保存取指阶段的数据
-
+            id_valid <= if_valid;
+            id_pc <= if_pc;
+            id_instr <= if_instr;
         end
     end
 

@@ -4,6 +4,7 @@ module control_unit(
     input  logic [31:0] instr,
 
     output logic [3:0] alu_op,
+    output logic       is_m,
     output logic       alu_src_a,
     output logic       alu_src_b,
 
@@ -31,6 +32,7 @@ module control_unit(
 
         // 默认控制信号
         alu_op    = 4'h0;
+        is_m    = 1'b0;
         alu_src_a = 1'b0;
         alu_src_b = 1'b0;
 
@@ -51,70 +53,74 @@ module control_unit(
             7'b0110011: begin
                 reg_write = 1'b1;
 
-                case (funct3)
-                    // ADD / SUB
-                    3'b000: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h0;
-                        else if (funct7 == 7'b0100000)
-                            alu_op = 4'h1;
-                        else
+                if (funct7 == 7'b0000001)
+                    is_m = 1'b1;
+                else begin
+                    case (funct3)
+                        // ADD / SUB
+                        3'b000: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h0;
+                            else if (funct7 == 7'b0100000)
+                                alu_op = 4'h1;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // AND
+                        3'b111: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h2;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // OR
+                        3'b110: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h3;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // XOR
+                        3'b100: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h4;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // SLL
+                        3'b001: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h5;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // SRL / SRA
+                        3'b101: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h6;
+                            else if (funct7 == 7'b0100000)
+                                alu_op = 4'h7;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // SLT
+                        3'b010: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h8;
+                            else
+                                illegal = 1'b1;
+                        end
+                        // SLTU
+                        3'b011: begin
+                            if (funct7 == 7'b0000000)
+                                alu_op = 4'h9;
+                            else
+                                illegal = 1'b1;
+                        end
+                        default:
                             illegal = 1'b1;
-                    end
-                    // AND
-                    3'b111: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h2;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // OR
-                    3'b110: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h3;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // XOR
-                    3'b100: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h4;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // SLL
-                    3'b001: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h5;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // SRL / SRA
-                    3'b101: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h6;
-                        else if (funct7 == 7'b0100000)
-                            alu_op = 4'h7;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // SLT
-                    3'b010: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h8;
-                        else
-                            illegal = 1'b1;
-                    end
-                    // SLTU
-                    3'b011: begin
-                        if (funct7 == 7'b0000000)
-                            alu_op = 4'h9;
-                        else
-                            illegal = 1'b1;
-                    end
-                    default:
-                        illegal = 1'b1;
-                endcase
+                    endcase
+                end
             end
 
             // I-type arithmetic
@@ -164,24 +170,30 @@ module control_unit(
 
             // LOAD
             7'b0000011: begin
-                if (funct3 == 3'b010) begin
-                    alu_src_b = 1'b1;
-                    reg_write = 1'b1;
-                    mem_read  = 1'b1;
-                    wb_sel    = 2'b01;
-                end
-                else
-                    illegal = 1'b1;
+                case (funct3)
+                    // LB / LH / LW / LBU / LHU
+                    3'b000, 3'b001, 3'b010, 3'b100, 3'b101: begin
+                        alu_src_b = 1'b1;
+                        reg_write = 1'b1;
+                        mem_read  = 1'b1;
+                        wb_sel    = 2'b01;
+                    end
+                    default:
+                        illegal = 1'b1;
+                endcase
             end
 
             // STORE
             7'b0100011: begin
-                if (funct3 == 3'b010) begin
-                    alu_src_b = 1'b1;
-                    mem_write = 1'b1;
-                end
-                else
-                    illegal = 1'b1;
+                case (funct3)
+                    // SB / SH / SW
+                    3'b000, 3'b001, 3'b010: begin
+                        alu_src_b = 1'b1;
+                        mem_write = 1'b1;
+                    end
+                    default:
+                        illegal = 1'b1;
+                endcase
             end
 
             // BRANCH
